@@ -1,9 +1,10 @@
 package modelo;
 
+import interfaces.Calculable;
 import interfaces.Stockeable;
 
-// Materia prima — no es un producto de venta, solo implementa Stockeable
-public class Ingrediente implements Stockeable {
+// Materia prima — implementa Stockeable y Calculable (puede ser componente de un producto compuesto)
+public class Ingrediente implements Stockeable, Calculable {
 
     private String nombre;
     private String unidad;       // "kg", "litros", "unidades", etc.
@@ -41,6 +42,17 @@ public class Ingrediente implements Stockeable {
 
     public void setCostoUnitario(double costoUnitario) {
         this.costoUnitario = costoUnitario;
+    }
+
+    // ── Calculable ────────────────────────────────────────────
+
+    /**
+     * El precio calculable de un ingrediente es su costo unitario.
+     * Esto permite usarlo como componente en productos compuestos (ej. Croissant).
+     */
+    @Override
+    public double getPrecioFinal() {
+        return costoUnitario;
     }
 
     // ── Stockeable ───────────────────────────────────────────

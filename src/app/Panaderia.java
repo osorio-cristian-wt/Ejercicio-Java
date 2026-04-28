@@ -35,9 +35,10 @@ public class Panaderia {
         Pan panIntegral= new Pan("Pan Integral",   850,  1629, 0.105, "Pan integral con semillas de lino",        20);
 
         // Precio base Croissant: 2171 * 1.105 = ~2400 precio final
-        Croissant croissant        = new Croissant("Croissant",         1200, 2171, 0.105, "Croissant clasico hojaldrado",                60, false);
-        // Precio base Croissant Premium: 2714 * 1.105 + 300 = ~3300 precio final
-        Croissant croissantPremium = new Croissant("Croissant Premium", 1800, 2714, 0.105, "Croissant de mantequilla premium importada",  30, true);
+        Croissant croissant        = new Croissant("Croissant",         1200, 2171, 0.105, "Croissant clasico hojaldrado",               60);
+
+        // Croissant Premium: precio base + getPrecioFinal() de mantequilla (suma recursiva)
+        Croissant croissantPremium = new Croissant("Croissant Premium", 1800, 2714, 0.105, "Croissant de mantequilla premium importada", 30);
 
         // IVA reposteria: 21%
         TartaPersonalizada tartaAna  = new TartaPersonalizada(
@@ -47,12 +48,17 @@ public class Panaderia {
                 "Tarta Personalizada", 15000, 0, 0.21,
                 "Tarta artesanal por encargo", "Javi Ruiz", "Chocolate bitter");
 
-        // ── Ingredientes (solo stockeables) ───────────────────────────────────
+        // ── Ingredientes (solo stockeables + calculables) ─────────────────────
         Ingrediente harina      = new Ingrediente("Harina de trigo", "kg",      150, 800);
         Ingrediente mantequilla = new Ingrediente("Mantequilla",     "kg",       40, 4500);
         Ingrediente huevos      = new Ingrediente("Huevos",          "docenas",  25, 2800);
         Ingrediente azucar      = new Ingrediente("Azucar",          "kg",       60, 1200);
         Ingrediente leche       = new Ingrediente("Leche",           "litros",   50, 1100);
+
+        // El Croissant Premium contiene mantequilla como componente.
+        // getPrecioFinal() del croissant llama recursivamente a mantequilla.getPrecioFinal()
+        // y suma ese valor al precio base del croissant.
+        croissantPremium.addComponente(mantequilla);
 
         // ── Catalogo: todos los vendibles ─────────────────────────────────────
         catalogo.add(baguette);

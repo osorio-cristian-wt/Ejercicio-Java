@@ -1,11 +1,11 @@
 package interfaces;
 
-public interface Vendible {
+/**
+ * Extiende Calculable: todo lo vendible tiene precio calculable,
+ * pero ademas puede venderse y recibir descuentos.
+ */
+public interface Vendible extends Calculable {
 
-    /**
-     * Retorna el precio final al público (base + impuesto).
-     */
-    double getPrecioFinal();
 
     /**
      * Realiza la venta de una cantidad determinada del producto.

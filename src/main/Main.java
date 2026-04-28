@@ -19,8 +19,8 @@ public class Main {
         Pan panBaguette = new Pan("Baguette",     0.40, 1.20, 0.04, "Pan frances crujiente",       30);
         Pan panIntegral = new Pan("Pan Integral", 0.50, 1.50, 0.04, "Pan integral con semillas",   20);
 
-        Croissant croissantSimple      = new Croissant("Croissant Simple",     0.30, 0.90, 0.10, "Croissant clasico",          50, false);
-        Croissant croissantMantequilla = new Croissant("Croissant Premium",    0.55, 1.30, 0.10, "Croissant de mantequilla",   25, true);
+        Croissant croissantSimple      = new Croissant("Croissant Simple",  0.30, 0.90, 0.10, "Croissant clasico",        50);
+        Croissant croissantMantequilla = new Croissant("Croissant Premium", 0.55, 1.30, 0.10, "Croissant de mantequilla", 25);
 
         TartaPersonalizada tartaChocolate = new TartaPersonalizada(
                 "Tarta Personalizada", 8.00, 20.00, 0.10,
