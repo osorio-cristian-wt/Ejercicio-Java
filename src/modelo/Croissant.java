@@ -9,13 +9,13 @@ import java.util.List;
 
 public class Croissant extends ProductoPanaderia implements Vendible, Stockeable {
 
-    private int stock;
+    private final GestorStock gestorStock;
     private List<Calculable> componentes; // sub-productos que suman al precio final
 
     public Croissant(String nombre, double coste, double precioVenta, double impuesto,
                      String descripcion, int stockInicial) {
         super(nombre, coste, precioVenta, impuesto, descripcion);
-        this.stock = stockInicial;
+        this.gestorStock = new GestorStock(getNombre(), stockInicial);
         this.componentes = new ArrayList<>();
     }
 
@@ -50,13 +50,13 @@ public class Croissant extends ProductoPanaderia implements Vendible, Stockeable
             System.out.println("La cantidad debe ser mayor a 0.");
             return;
         }
-        if (cantidad > stock) {
-            System.out.println("Stock insuficiente de " + getNombre() + ". Disponible: " + stock);
+        if (cantidad > getStock()) {
+            System.out.println("Stock insuficiente de " + getNombre() + ". Disponible: " + getStock());
             return;
         }
         reducirStock(cantidad);
         System.out.printf("Vendidos %d unidades de %s. Total: $%.2f. Stock restante: %d%n",
-                cantidad, getNombre(), getPrecioFinal() * cantidad, stock);
+                cantidad, getNombre(), getPrecioFinal() * cantidad, getStock());
     }
 
     @Override
@@ -67,44 +67,25 @@ public class Croissant extends ProductoPanaderia implements Vendible, Stockeable
         }
         double precioAnterior = getPrecioVenta();
         setPrecioVenta(getPrecioVenta() * (1 - porcentaje / 100));
-        System.out.printf("Descuento del %.0f%% aplicado a %s: %.2f€ -> %.2f€%n",
+        System.out.printf("Descuento del %.0f%% aplicado a %s: $%.2f -> $%.2f%n",
                 porcentaje, getNombre(), precioAnterior, getPrecioVenta());
     }
 
-    // ── Stockeable ───────────────────────────────────────────
+    // ── Stockeable (delegado a GestorStock) ──────────────────
 
     @Override
-    public int getStock() {
-        return stock;
-    }
+    public int getStock() { return gestorStock.getStock(); }
 
     @Override
-    public void agregarStock(int cantidad) {
-        if (cantidad <= 0) {
-            System.out.println("La cantidad a agregar debe ser mayor a 0.");
-            return;
-        }
-        stock += cantidad;
-        System.out.printf("Stock de %s actualizado: +%d unidades. Total: %d%n", getNombre(), cantidad, stock);
-    }
+    public void agregarStock(int cantidad) { gestorStock.agregarStock(cantidad); }
 
     @Override
-    public void reducirStock(int cantidad) {
-        if (cantidad <= 0) {
-            System.out.println("La cantidad a reducir debe ser mayor a 0.");
-            return;
-        }
-        if (cantidad > stock) {
-            System.out.println("No hay suficiente stock para reducir.");
-            return;
-        }
-        stock -= cantidad;
-    }
+    public void reducirStock(int cantidad) { gestorStock.reducirStock(cantidad); }
 
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder(super.toString());
-        sb.append(String.format(" | Stock: %d | P.Final: $%.2f", stock, getPrecioFinal()));
+        sb.append(String.format(" | Stock: %d | P.Final: $%.2f", getStock(), getPrecioFinal()));
         if (!componentes.isEmpty()) {
             sb.append(" | Componentes: ");
             for (int i = 0; i < componentes.size(); i++) {

@@ -62,7 +62,7 @@ public class Main {
 
         System.out.println("Precios finales al publico (IVA incluido):");
         for (Vendible v : catalogo) {
-            System.out.printf("  -> %.2f€%n", v.getPrecioFinal());
+            System.out.printf("  -> $%.2f%n", v.getPrecioFinal());
         }
 
         separador("VENTAS");
