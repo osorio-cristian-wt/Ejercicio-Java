@@ -10,9 +10,9 @@ public class ProductoPanaderia {
 
     public ProductoPanaderia(String nombre, double coste, double precioVenta, double impuesto, String descripcion) {
         this.nombre = nombre;
-        this.coste = coste;
-        this.precioVenta = precioVenta;
-        this.impuesto = impuesto;
+        setCoste(coste);
+        setPrecioVenta(precioVenta);
+        setImpuesto(impuesto);
         this.descripcion = descripcion;
     }
 
@@ -45,14 +45,17 @@ public class ProductoPanaderia {
     }
 
     public void setCoste(double coste) {
+        if (coste < 0) throw new IllegalArgumentException("El coste no puede ser negativo.");
         this.coste = coste;
     }
 
     public void setPrecioVenta(double precioVenta) {
+        if (precioVenta < 0) throw new IllegalArgumentException("El precio de venta no puede ser negativo.");
         this.precioVenta = precioVenta;
     }
 
     public void setImpuesto(double impuesto) {
+        if (impuesto < 0 || impuesto > 1) throw new IllegalArgumentException("El impuesto debe estar entre 0 y 1 (ej. 0.21 para 21%).");
         this.impuesto = impuesto;
     }
 
@@ -64,7 +67,7 @@ public class ProductoPanaderia {
 
     @Override
     public String toString() {
-        return String.format("[%s] Coste: %.2f€ | P.Venta base: %.2f€ | IVA: %.0f%% | %s",
+        return String.format("[%s] Coste: $%.2f | P.Venta base: $%.2f | IVA: %.0f%% | %s",
                 nombre, coste, precioVenta, impuesto * 100, descripcion);
     }
 }
