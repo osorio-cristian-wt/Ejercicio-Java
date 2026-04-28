@@ -10,12 +10,19 @@ public class Ingrediente implements Stockeable, Calculable {
     private String unidad;       // "kg", "litros", "unidades", etc.
     private int stock;
     private double costoUnitario;
+    private double cantidad; // proporcion usada por unidad de producto (ej. 0.05 = 50g de mantequilla)
 
     public Ingrediente(String nombre, String unidad, int stockInicial, double costoUnitario) {
+        this(nombre, unidad, stockInicial, costoUnitario, 1.0);
+    }
+
+    public Ingrediente(String nombre, String unidad, int stockInicial, double costoUnitario, double cantidad) {
         this.nombre = nombre;
         this.unidad = unidad;
         this.stock = stockInicial;
         this.costoUnitario = costoUnitario;
+        if (cantidad <= 0) throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
+        this.cantidad = cantidad;
     }
 
     // ── Getters / Setters ─────────────────────────────────────
@@ -44,15 +51,25 @@ public class Ingrediente implements Stockeable, Calculable {
         this.costoUnitario = costoUnitario;
     }
 
+    public double getCantidad() {
+        return cantidad;
+    }
+
+    public void setCantidad(double cantidad) {
+        if (cantidad <= 0) throw new IllegalArgumentException("La cantidad debe ser mayor a 0.");
+        this.cantidad = cantidad;
+    }
+
     // ── Calculable ────────────────────────────────────────────
 
     /**
-     * El precio calculable de un ingrediente es su costo unitario.
-     * Esto permite usarlo como componente en productos compuestos (ej. Croissant).
+     * Costo que aporta este ingrediente a un producto compuesto.
+     * Para ingredientes de almacen (cantidad=1.0): devuelve el costo unitario completo.
+     * Para componentes de receta: devuelve costoUnitario * cantidad (ej. 4500 * 0.05 = 225).
      */
     @Override
     public double getPrecioFinal() {
-        return costoUnitario;
+        return costoUnitario * cantidad;
     }
 
     // ── Stockeable ───────────────────────────────────────────
@@ -90,7 +107,7 @@ public class Ingrediente implements Stockeable, Calculable {
 
     @Override
     public String toString() {
-        return String.format("[Ingrediente: %s] Stock: %d %s | Costo unitario: %.2f€",
+        return String.format("[Ingrediente: %s] Stock: %d %s | Costo unitario: $%.2f",
                 nombre, stock, unidad, costoUnitario);
     }
 }

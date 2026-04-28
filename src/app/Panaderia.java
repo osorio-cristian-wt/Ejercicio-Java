@@ -55,10 +55,10 @@ public class Panaderia {
         Ingrediente azucar      = new Ingrediente("Azucar",          "kg",       60, 1200);
         Ingrediente leche       = new Ingrediente("Leche",           "litros",   50, 1100);
 
-        // El Croissant Premium contiene mantequilla como componente.
-        // getPrecioFinal() del croissant llama recursivamente a mantequilla.getPrecioFinal()
-        // y suma ese valor al precio base del croissant.
-        croissantPremium.addComponente(mantequilla);
+        // El Croissant Premium contiene mantequilla como componente de receta.
+        // Se usa un Ingrediente con cantidad=0.05 (50g por unidad), por lo que
+        // getPrecioFinal() = 4500 * 0.05 = 225 (costo real de mantequilla por croissant).
+        croissantPremium.addComponente(new Ingrediente("Mantequilla", "kg", 0, 4500, 0.05));
 
         // ── Catalogo: todos los vendibles ─────────────────────────────────────
         catalogo.add(baguette);
